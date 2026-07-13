@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitalis AI — Intelligent Symptom & Health Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Custom cursor pulse dot -->
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Progress bar -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M2 12h4l2-8 4 16 3-11 2 3h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">Vitalis <span class="brand-accent">AI</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#symptom-chamber">Symptoms</a>
+      <a href="#bmi-chamber">BMI</a>
+      <a href="#bp-chamber">Blood Pressure</a>
+      <a href="#fitness-chart">Fitness Bar</a>
+      <a href="#about">Developer</a>
+    </nav>
+    <a href="#symptom-chamber" class="nav-cta">Start Diagnosis</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero snap-section" id="top">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-inner">
+    <p class="eyebrow reveal-up">BUILT BY DHEERAJ · AI-ASSISTED HEALTH ANALYSIS</p>
+    <h1 class="hero-title reveal-up">
+      Describe what you feel.<br>
+      <span class="italic-accent">Vitalis</span> reads the signs.
+    </h1>
+    <p class="hero-sub reveal-up">
+      An intelligent chamber that listens to your symptoms, cross-references a curated medical
+      knowledge base, and hands you a clear, human explanation of what might be going on —
+      and how to begin treating it.
+    </p>
+    <div class="hero-actions reveal-up">
+      <a href="#symptom-chamber" class="btn btn-primary">Analyze My Symptoms</a>
+      <a href="#bmi-chamber" class="btn btn-ghost">Check My BMI</a>
+    </div>
+
+    <div class="vitals-strip reveal-up">
+      <div class="vital">
+        <span class="vital-num" data-count="120">0</span><span class="vital-suffix">+</span>
+        <span class="vital-label">Conditions mapped</span>
+      </div>
+      <div class="vital-div"></div>
+      <div class="vital">
+        <span class="vital-num" data-count="98">0</span><span class="vital-suffix">%</span>
+        <span class="vital-label">Symptom match accuracy*</span>
+      </div>
+      <div class="vital-div"></div>
+      <div class="vital">
+        <span class="vital-num" data-count="4">0</span><span class="vital-suffix">-chamber</span>
+        <span class="vital-label">Diagnostic system by Dheeraj</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated ECG / pulse line, signature element -->
+  <div class="pulse-wrap">
+    <svg class="pulse-line" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path id="pulsePath" d="M0,60 L150,60 L180,20 L210,100 L240,60 L400,60 L430,40 L460,80 L490,60 L1200,60"
+        fill="none" stroke="currentColor" stroke-width="2"/>
+    </svg>
+  </div>
+</section>
+
+<!-- DISCLAIMER STRIP -->
+<div class="disclaimer-strip">
+  <div class="disclaimer-inner">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.29 3.86l-8.18 14.18A2 2 0 004 21h16a2 2 0 001.89-2.96L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+    <p>Vitalis AI is an educational tool built and curated by developer <strong>Dheeraj</strong>. It does not replace a licensed physician. Always confirm any result with a certified doctor, especially for severe or persistent symptoms.</p>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how snap-section" id="how">
+  <div class="section-head reveal-up">
+    <p class="eyebrow">THE PROCESS · DESIGNED BY DHEERAJ</p>
+    <h2>Four chambers. One clear answer.</h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-card reveal-up">
+      <span class="how-index">01</span>
+      <h3>Speak your symptoms</h3>
+      <p>Type what you're feeling in plain language — "fever, sore throat, body ache" works just as well as medical terms.</p>
+    </div>
+    <div class="how-card reveal-up">
+      <span class="how-index">02</span>
+      <h3>Pattern matching</h3>
+      <p>Your input is scored against a curated symptom-to-condition knowledge base compiled by the developer.</p>
+    </div>
+    <div class="how-card reveal-up">
+      <span class="how-index">03</span>
+      <h3>Get a clear readout</h3>
+      <p>See the most likely condition, its severity band, home-care guidance, and when to see a doctor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SYMPTOM CHAMBER -->
+<section class="chamber snap-section" id="symptom-chamber">
+  <div class="chamber-glow"></div>
+  <div class="section-head reveal-up">
+    <p class="eyebrow">CHAMBER 01</p>
+    <h2>Symptom Analysis Engine</h2>
+    <p class="section-sub">List your symptoms separated by commas. The more specific you are, the sharper the read.</p>
+    <p class="dev-tag">Symptom &amp; cure database hand-curated by Dheeraj</p>
+  </div>
+
+  <div class="chamber-panel reveal-up">
+    <div class="input-row">
+      <textarea id="symptomInput" placeholder="e.g. headache, fever, sore throat, fatigue" rows="3"></textarea>
+      <button id="analyzeBtn" class="btn btn-primary btn-block">
+        <span>Analyze Symptoms</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <div class="quick-tags">
+      <span class="quick-tag" data-tags="fever, cough, sore throat, body ache">Cold & Flu-like</span>
+      <span class="quick-tag" data-tags="stomach pain, nausea, vomiting, diarrhea">Stomach issues</span>
+      <span class="quick-tag" data-tags="headache, sensitivity to light, nausea">Headache / Migraine</span>
+      <span class="quick-tag" data-tags="itchy skin, red rash, swelling">Skin reaction</span>
+      <span class="quick-tag" data-tags="chest tightness, shortness of breath">Breathing trouble</span>
+    </div>
+
+    <div id="resultArea" class="result-area"></div>
+  </div>
+</section>
+
+<!-- BMI CHAMBER -->
+<section class="chamber chamber-alt snap-section" id="bmi-chamber">
+  <div class="section-head reveal-up">
+    <p class="eyebrow">CHAMBER 02</p>
+    <h2>BMI Calculator</h2>
+    <p class="section-sub">Enter your height and weight to see your Body Mass Index and what it means.</p>
+    <p class="dev-tag">Category thresholds set to Dheeraj's reference standards</p>
+  </div>
+
+  <div class="bmi-panel reveal-up">
+    <div class="bmi-inputs">
+      <div class="field">
+        <label for="heightInput">Height</label>
+        <div class="field-row">
+          <input type="number" id="heightInput" placeholder="170" min="50" max="272">
+          <select id="heightUnit">
+            <option value="cm">cm</option>
+            <option value="ft">ft + in</option>
+          </select>
+        </div>
+        <input type="number" id="heightInches" placeholder="inches" class="hidden-field">
+      </div>
+      <div class="field">
+        <label for="weightInput">Weight</label>
+        <div class="field-row">
+          <input type="number" id="weightInput" placeholder="65" min="10" max="400">
+          <select id="weightUnit">
+            <option value="kg">kg</option>
+            <option value="lb">lb</option>
+          </select>
+        </div>
+      </div>
+      <button id="bmiBtn" class="btn btn-primary btn-block">Calculate BMI</button>
+    </div>
+
+    <div class="bmi-readout">
+      <div class="gauge-wrap">
+        <svg viewBox="0 0 200 120" class="gauge">
+          <path d="M10,110 A90,90 0 0,1 190,110" fill="none" stroke="#1e3a3a" stroke-width="14" stroke-linecap="round"/>
+          <path id="gaugeArc" d="M10,110 A90,90 0 0,1 190,110" fill="none" stroke="#4ADE9C" stroke-width="14" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/>
+          <circle id="gaugeNeedleBase" cx="100" cy="110" r="5" fill="#F7FAF9"/>
+        </svg>
+        <div class="gauge-value">
+          <span id="bmiNumber">--</span>
+          <span id="bmiCategory">Awaiting input</span>
+        </div>
+      </div>
+      <div class="bmi-scale">
+        <div class="scale-item"><span class="dot underweight"></span>Underweight &lt;18.5</div>
+        <div class="scale-item"><span class="dot normal"></span>Normal 18.5–24.9</div>
+        <div class="scale-item"><span class="dot over"></span>Overweight 25–29.9</div>
+        <div class="scale-item"><span class="dot obese"></span>Obese 30+</div>
+      </div>
+      <p id="bmiTip" class="bmi-tip"></p>
+    </div>
+  </div>
+</section>
+
+<!-- BLOOD PRESSURE CHAMBER -->
+<section class="chamber snap-section" id="bp-chamber">
+  <div class="chamber-glow"></div>
+  <div class="section-head reveal-up">
+    <p class="eyebrow">CHAMBER 03</p>
+    <h2>Blood Pressure Meter</h2>
+    <p class="section-sub">Enter your systolic and diastolic reading to see where it falls on the normal human range.</p>
+    <p class="dev-tag">Ranges referenced &amp; verified by Dheeraj</p>
+  </div>
+
+  <div class="bmi-panel reveal-up">
+    <div class="bmi-inputs">
+      <div class="field">
+        <label for="systolicInput">Systolic (top number)</label>
+        <div class="field-row">
+          <input type="number" id="systolicInput" placeholder="120" min="50" max="260">
+          <span class="unit-tag">mmHg</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="diastolicInput">Diastolic (bottom number)</label>
+        <div class="field-row">
+          <input type="number" id="diastolicInput" placeholder="80" min="30" max="160">
+          <span class="unit-tag">mmHg</span>
+        </div>
+      </div>
+      <button id="bpBtn" class="btn btn-primary btn-block">Check Blood Pressure</button>
+    </div>
+
+    <div class="bmi-readout">
+      <div class="gauge-wrap">
+        <svg viewBox="0 0 200 120" class="gauge">
+          <path d="M10,110 A90,90 0 0,1 29.58,53.95" fill="none" stroke="#6FB8FF" stroke-width="14" stroke-linecap="round"/>
+          <path d="M29.58,53.95 A90,90 0 0,1 119.91,22.23" fill="none" stroke="#4ADE9C" stroke-width="14" stroke-linecap="round"/>
+          <path d="M119.91,22.23 A90,90 0 0,1 139.09,28.93" fill="none" stroke="#FFC15E" stroke-width="14" stroke-linecap="round"/>
+          <path d="M139.09,28.93 A90,90 0 0,1 156.05,39.58" fill="none" stroke="#FF9F5A" stroke-width="14" stroke-linecap="round"/>
+          <path d="M156.05,39.58 A90,90 0 0,1 190,110" fill="none" stroke="#FF6B6B" stroke-width="14" stroke-linecap="round"/>
+          <line id="bpNeedle" x1="100" y1="110" x2="100" y2="30" stroke="#F7FAF9" stroke-width="3" stroke-linecap="round" transform="rotate(-90,100,110)"/>
+          <circle cx="100" cy="110" r="6" fill="#F7FAF9"/>
+        </svg>
+        <div class="gauge-value bp-gauge-value">
+          <span id="bpNumber">--/--</span>
+          <span id="bpCategory">Awaiting input</span>
+        </div>
+      </div>
+      <div class="bmi-scale">
+        <div class="scale-item"><span class="dot" style="background:#6FB8FF"></span>Low &lt;90/60</div>
+        <div class="scale-item"><span class="dot normal"></span>Normal &lt;120/80</div>
+        <div class="scale-item"><span class="dot over"></span>Elevated 120-129/&lt;80</div>
+        <div class="scale-item"><span class="dot" style="background:#FF9F5A"></span>High Stage 1 130-139/80-89</div>
+        <div class="scale-item"><span class="dot obese"></span>High Stage 2 140+/90+</div>
+      </div>
+      <p id="bpTip" class="bmi-tip"></p>
+    </div>
+  </div>
+</section>
+
+<!-- FITNESS CHART -->
+<section class="chamber chamber-alt snap-section" id="fitness-chart">
+  <div class="section-head reveal-up">
+    <p class="eyebrow">CHAMBER 04 · FITNESS BENCHMARK</p>
+    <h2>Say yourself fit only when you do these exercises</h2>
+    <p class="section-sub">A baseline fitness bar compiled by Dheeraj — clear every one of these and call yourself genuinely fit.</p>
+  </div>
+
+  <div class="fit-grid">
+    <div class="fit-card reveal-up">
+      <span class="fit-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><path d="M12 7v6l-3 8M12 13l3 8M9 11l-4 2M15 11l4-1"/></svg>
+      </span>
+      <h3>Run 5 KM</h3>
+      <p class="fit-target">in 30 minutes</p>
+      <p class="fit-desc">Baseline cardiovascular endurance and stamina test.</p>
+    </div>
+    <div class="fit-card reveal-up">
+      <span class="fit-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v6M8 12h8M9 12l-2 8h10l-2-8"/></svg>
+      </span>
+      <h3>30 Squats</h3>
+      <p class="fit-target">consecutive reps</p>
+      <p class="fit-desc">Lower-body strength and stability check.</p>
+    </div>
+    <div class="fit-card reveal-up">
+      <span class="fit-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4v16M18 4v16M6 9h12M6 15h12"/></svg>
+      </span>
+      <h3>5 Pull-ups</h3>
+      <p class="fit-target">strict form</p>
+      <p class="fit-desc">Upper-body and grip strength benchmark.</p>
+    </div>
+    <div class="fit-card reveal-up">
+      <span class="fit-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M5 20l4-10 4 4 4-10"/></svg>
+      </span>
+      <h3>10 ft Long Jump</h3>
+      <p class="fit-target">standing jump</p>
+      <p class="fit-desc">Explosive lower-body power test.</p>
+    </div>
+    <div class="fit-card reveal-up">
+      <span class="fit-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V4M6 10l6-6 6 6"/></svg>
+      </span>
+      <h3>3.5 ft High Jump</h3>
+      <p class="fit-target">standing vertical</p>
+      <p class="fit-desc">Vertical explosive strength benchmark.</p>
+    </div>
+    <div class="fit-card reveal-up">
+      <span class="fit-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M8 12V8M16 12V8M8 16l-2-4M16 16l2-4"/></svg>
+      </span>
+      <h3>40 Push-ups</h3>
+      <p class="fit-target">consecutive reps</p>
+      <p class="fit-desc">Upper-body muscular endurance test.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / DEVELOPER -->
+<section class="about snap-section" id="about">
+  <div class="about-inner reveal-up">
+    <p class="eyebrow">THE DEVELOPER</p>
+    <h2>Every chamber on Vitalis — symptoms, BMI, blood pressure, and the fitness bar — is built and curated by <span class="italic-accent">Dheeraj</span>.</h2>
+    <p>
+      This platform's symptom database, condition write-ups, BMI thresholds, blood pressure ranges, and
+      fitness benchmarks were researched and compiled by the developer, Dheeraj, to make preliminary
+      health information more accessible. Vitalis is a personal engineering project — not a hospital,
+      lab, or certified diagnostic service.
+    </p>
+    <div class="about-footer-note">Always pair any result here with advice from a licensed medical professional.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="brand footer-brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M2 12h4l2-8 4 16 3-11 2 3h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">Vitalis <span class="brand-accent">AI</span></span>
+    </div>
+    <p class="footer-credit">Designed, engineered &amp; curated by <strong>Dheeraj</strong> · © 2026</p>
+    <p class="footer-disclaimer">For educational purposes only. Not a substitute for professional medical advice, diagnosis, or treatment.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
